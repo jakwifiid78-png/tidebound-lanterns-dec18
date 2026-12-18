@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound — Duel of the Nine Lanterns</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◈</span> TIDEBOUND <span class="brand-sub">Duel of the Nine Lanterns</span></div>
+    <div id="turn-banner">Turn 1 · Your move</div>
+    <div class="top-actions">
+      <button id="btn-help" class="chip-btn" type="button">? How to play</button>
+      <button id="btn-sound" class="chip-btn" type="button">♪ Sound on</button>
+      <button id="btn-restart" class="chip-btn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="table">
+    <div class="side" id="foe-side">
+      <div class="hero foe-hero" id="foe-hero" title="The Lantern Keeper">
+        <div class="hero-face foe-face">♟</div>
+        <div class="hero-meta">
+          <div class="hero-name">The Lantern Keeper</div>
+          <div class="hero-sub" id="foe-sub">Keeper of the Ninth Tide</div>
+        </div>
+        <div class="hp-orb" id="foe-hp">30</div>
+        <div class="shield-tag" id="foe-shield" hidden>🛡 0</div>
+      </div>
+      <div class="hand foe-hand" id="foe-hand" aria-label="Opponent hand"></div>
+      <div class="deck-pile" id="foe-deck" title="Keeper's deck"></div>
+    </div>
+
+    <div class="lanes foe-lanes" id="foe-lanes"></div>
+
+    <div id="midline">
+      <div id="tide-meter" title="Tide energy">
+        <span class="tide-label">TIDE</span>
+        <span id="tide-pips"></span>
+        <span id="tide-num">1 / 1</span>
+      </div>
+      <div id="prompt">Choose a card from your hand.</div>
+      <button id="btn-end" type="button">End turn ▸</button>
+    </div>
+
+    <div class="lanes my-lanes" id="my-lanes"></div>
+
+    <div class="side" id="my-side">
+      <div class="hero my-hero" id="my-hero" title="You, the Tidecaller">
+        <div class="hero-face my-face">♜</div>
+        <div class="hero-meta">
+          <div class="hero-name">You · Tidecaller</div>
+          <div class="hero-sub" id="my-sub">Nine lanterns burn for you</div>
+        </div>
+        <div class="hp-orb" id="my-hp">30</div>
+        <div class="shield-tag" id="my-shield" hidden>🛡 0</div>
+      </div>
+      <div class="hand my-hand" id="my-hand" aria-label="Your hand"></div>
+      <div class="deck-pile" id="my-deck" title="Your deck"></div>
+    </div>
+
+    <aside id="log-panel">
+      <div class="log-title">Chronicle</div>
+      <ol id="log"></ol>
+      <div class="keys">
+        <b>Keys</b> 1–7 card · Q/W/E lane · Space end turn · H help · M mute
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card"></div>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<script src="src/game.js"></script>
+</body>
+</html>
